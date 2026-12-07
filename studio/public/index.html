@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verdia Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@800&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#1D1F24; --card:#262930; --line:#353943; --or:#F77F00; --tx:#F3F1ED; --mu:#A3A7B0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font:15px/1.5 Inter,system-ui,sans-serif; }
+  header { padding:18px 28px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px; }
+  h1,h2 { font-family:Montserrat,sans-serif; font-weight:800; margin:0; }
+  h1 { font-size:22px; } h1 b { color:var(--or); }
+  h2 { font-size:15px; margin:18px 0 8px; color:var(--or); text-transform:uppercase; letter-spacing:.04em; }
+  main { display:grid; grid-template-columns:340px 1fr; gap:24px; padding:24px 28px; }
+  @media (max-width:900px){ main{ grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  label { display:block; font-size:13px; color:var(--mu); margin:12px 0 6px; }
+  select,textarea,input { width:100%; background:var(--bg); color:var(--tx); border:1px solid var(--line); border-radius:10px; padding:10px; font:inherit; }
+  textarea { resize:vertical; }
+  .seg { display:flex; gap:8px; } .seg button { flex:1; }
+  button { background:var(--line); color:var(--tx); border:0; border-radius:10px; padding:10px 14px; font:600 14px Inter; cursor:pointer; }
+  button.on, button.main { background:var(--or); color:#1D1F24; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .media { display:flex; justify-content:center; background:#15171b; border-radius:12px; min-height:200px; align-items:center; }
+  .media img,.media video { max-width:100%; max-height:70vh; border-radius:12px; }
+  pre { white-space:pre-wrap; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:12px; margin:0; }
+  .block { position:relative; } .block button { position:absolute; top:6px; right:6px; padding:4px 10px; font-size:12px; }
+  .warn { background:#4a2a00; border:1px solid var(--or); border-radius:10px; padding:10px; }
+  .mu { color:var(--mu); font-size:13px; }
+  #err { color:#ff8b7a; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<header><h1>Verdia <b>Studio</b></h1><span class="mu">objave i shortsi · Claude + Gemini/Veo</span></header>
+<main>
+  <section class="card">
+    <label>Usluga</label>
+    <select id="service"></select>
+    <label>Format</label>
+    <div class="seg"><button id="fPost" class="on">Post 4:5</button><button id="fShort">Short 9:16</button></div>
+    <label>Tema (opcionalno)</label>
+    <textarea id="topic" rows="4" placeholder="npr. stari ormarić s keramičkim osiguračima u stanu u Donjem gradu"></textarea>
+    <div class="row"><button class="main" id="go">1. Napiši prompt i opis</button></div>
+    <h2>Prompt za generator</h2>
+    <p class="mu">Možeš ga urediti prije generiranja.</p>
+    <textarea id="prompt" rows="10"></textarea>
+    <div class="row"><button id="gen" class="main" disabled>2. Generiraj</button></div>
+    <p id="status" class="mu"></p>
+    <p id="err"></p>
+  </section>
+  <section>
+    <div class="card"><div class="media" id="media"><span class="mu">Ovdje se pojavi slika ili video.</span></div>
+      <div class="row" id="mediaBtns"></div></div>
+    <div id="out"></div>
+  </section>
+</main>
+<script>
+const SERVICES = ["Električarski radovi","Razvodni ormarić","Rasvjeta i LED","Gletanje","Soboslikarstvo","Laminat i vinil","Kućni majstor","Paket gletanje + bojanje + pod"];
+const $ = (id) => document.getElementById(id);
+SERVICES.forEach((s) => $("service").add(new Option(s, s)));
+let format = "post", copy = null, img = null;
+$("fPost").onclick = () => setFmt("post"); $("fShort").onclick = () => setFmt("short");
+function setFmt(f){ format=f; $("fPost").classList.toggle("on",f==="post"); $("fShort").classList.toggle("on",f==="short"); if(copy) $("prompt").value = f==="short" ? copy.videoPrompt || copy.imagePrompt : copy.imagePrompt; }
+
+async function call(path, data){
+  const r = await fetch(path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
+  const j = await r.json(); if(!r.ok) throw new Error(j.error); return j;
+}
+function busy(b,msg){ ["go","gen"].forEach(id=>$(id).disabled=b); $("status").textContent=msg||""; if(b) $("err").textContent=""; }
+const esc = (s) => String(s ?? "").replace(/[&<>]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function block(title, text){ if(!text || (Array.isArray(text)&&!text.length)) return ""; const t = Array.isArray(text)?text.join(title.startsWith("Hashtag")?" ":"\n"):text;
+  return `<h2>${title}</h2><div class="block"><pre>${esc(t)}</pre><button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Kopirano'">Kopiraj</button></div>`; }
+
+$("go").onclick = async () => {
+  busy(true,"Claude piše…");
+  try{
+    copy = await call("/api/copy",{service:$("service").value,format,topic:$("topic").value});
+    setFmt(format);
+    const w = (copy.warnings||[]).filter(Boolean);
+    $("out").innerHTML = (w.length?`<h2>Upozorenje</h2><div class="warn">${esc(w.join("\n"))}</div>`:"")
+      + block("Ideja",copy.idea)
+      + block("Tekst preko slike",[copy.overlayText, copy.cta].filter(Boolean))
+      + block("Bez dijakritika (za Gemini)",copy.overlayTextAscii)
+      + block("Opis objave",copy.caption)
+      + block("Kratka verzija (oglas/story)",copy.captionShort)
+      + block("Hashtagovi Instagram",copy.hashtagsInstagram)
+      + block("Hashtagovi Facebook",copy.hashtagsFacebook)
+      + block("Naljepnice",format==="short"?copy.stickers:"")
+      + block("Provjera prije objave",(copy.checklist||[]).map(c=>"☐ "+c))
+      + block("Prompt za sliku",copy.imagePrompt)
+      + block("Prompt za video",copy.videoPrompt);
+    busy(false,"Gotovo. Pregledaj prompt pa generiraj.");
+  }catch(e){ busy(false); $("err").textContent=e.message; }
+};
+
+$("gen").onclick = async () => {
+  const prompt = $("prompt").value.trim(); if(!prompt) return;
+  $("mediaBtns").innerHTML="";
+  try{
+    if(format==="post"){
+      busy(true,"Gemini crta sliku…");
+      img = await call("/api/image",{prompt,aspect:"4:5"}); showImg(); busy(false,"Slika je bez teksta. Tekst dodaj u koraku 3 ili u Canvi.");
+    } else {
+      busy(true,"Veo snima video, traje 1 do 5 minuta…");
+      const {op} = await call("/api/video",{prompt});
+      for(;;){ await new Promise(r=>setTimeout(r,10000)); const s = await call("/api/video/status",{op}); if(s.done){ showVideo(s.url); break; } }
+      busy(false,"Video je gotov.");
+    }
+  }catch(e){ busy(false); $("err").textContent=e.message; }
+};
+
+function showImg(){
+  const src = `data:${img.mime};base64,${img.image}`;
+  $("media").innerHTML = `<img src="${src}" alt="Verdia objava">`;
+  $("mediaBtns").innerHTML = `<a download="verdia-post.png" href="${src}"><button>Preuzmi</button></a><button id="txt">3. Dodaj naslov (Gemini, bez dijakritika)</button>`;
+  $("txt").onclick = async () => {
+    const text = (copy && (copy.overlayTextAscii || copy.overlayText)) || prompt("Naslov:"); if(!text) return;
+    busy(true,"Gemini dodaje tekst…");
+    try{ img = await call("/api/image/text",{image:img.image,mime:img.mime,text}); showImg(); busy(false,"Provjeri slova. Logo i broj dodaj u Canvi/Pomelliju."); }
+    catch(e){ busy(false); $("err").textContent=e.message; }
+  };
+}
+function showVideo(url){
+  $("media").innerHTML = `<video src="${url}" controls playsinline></video>`;
+  $("mediaBtns").innerHTML = `<a download="verdia-short.mp4" href="${url}"><button>Preuzmi video</button></a>`;
+}
+</script>
+</body>
+</html>
