@@ -14,7 +14,11 @@
  */
 
 // ---------------------------------------------------------------------------
-// ⚠️  PROMIJENI OVO KAD DOBIJEŠ DOMENU
+// ⚠️  OVO MORA BITI STVARNA DOMENA STRANICE
+//
+// SITE_URL postoji samo na serveru. U pregledniku uvijek vrijedi FALLBACK_URL,
+// pa ako se to dvoje razlikuje, stranica nakon učitavanja dobije drugu
+// canonical oznaku i Google vidi dvije suprotstavljene adrese.
 //
 // Bez točne domene canonical oznaka, sitemap i strukturirani podaci pokazuju
 // na krivu adresu, pa Google može indeksirati pogrešan URL. Ovo je jedino
@@ -22,7 +26,7 @@
 //
 // Na Cloudflareu se može postaviti i preko varijable okoline SITE_URL.
 // ---------------------------------------------------------------------------
-const FALLBACK_URL = "https://brickup.hr";
+const FALLBACK_URL = "https://verdia.space";
 
 export const siteUrl = (
   typeof process !== "undefined" && process.env?.SITE_URL ? process.env.SITE_URL : FALLBACK_URL
@@ -52,6 +56,11 @@ export const business = {
   //   openingHours: [{ days: ["Mo","Tu","We","Th","Fr"], opens: "08:00", closes: "18:00" }]
   openingHours: [] as Array<{ days: string[]; opens: string; closes: string }>,
 };
+
+/** Predpripremljen wa.me link, isti se koristi na svim stranicama. */
+export const whatsappHref = `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(
+  business.whatsappMessage,
+)}`;
 
 /**
  * Pravna osoba koja stoji iza tvrtke Verdia: sklapa ugovore, izdaje račune i
@@ -83,6 +92,8 @@ export const hasCompany = company.legalName.trim() !== "";
 export const dataController = hasCompany ? company.legalName : business.name;
 
 export const seo = {
+  /** Datum zadnje bitne izmjene početne stranice (YYYY-MM-DD), ide u sitemap. */
+  updated: "2026-12-23",
   title: "Električar i majstori za Zagreb i Slavoniju | Verdia",
   description:
     "Električarski radovi, elektroinstalacije, gletanje, soboslikarstvo i kućni majstor za Zagreb i Slavoniju. Besplatna ponuda, odgovor u 24 sata. Nazovite 091 359 2825.",

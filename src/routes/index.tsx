@@ -36,14 +36,11 @@ import {
   serviceAreas,
   services,
   siteUrl,
+  whatsappHref,
 } from "@/lib/site";
+import { landingForService, landingPages } from "@/lib/landing";
 import { homePageJsonLd } from "@/lib/structured-data";
 import { track } from "@/lib/track";
-
-/** Predpripremljen wa.me link, isti se koristi na svim mjestima na stranici. */
-const whatsappHref = `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(
-  business.whatsappMessage,
-)}`;
 
 const guaranteeIcons: Record<string, LucideIcon> = {
   ShieldCheck,
@@ -89,9 +86,7 @@ export const Route = createFileRoute("/")({
       // TanStack pretvara ovo u <script type="application/ld+json"> u <head>.
       { "script:ld+json": homePageJsonLd },
     ],
-    links: [
-      { rel: "canonical", href: siteUrl },
-    ],
+    links: [{ rel: "canonical", href: siteUrl }],
   }),
   component: Index,
 });
@@ -276,8 +271,8 @@ function Index() {
                 </a>
               </div>
               <p className="mt-6 text-sm leading-relaxed text-white/55">
-                Najbrže do cijene: pošaljite nam par fotografija prostora na WhatsApp. Javljamo
-                se s ponudom unutar 24 sata. Cijena je fiksna, bez skrivenih troškova.
+                Najbrže do cijene: pošaljite nam par fotografija prostora na WhatsApp. Javljamo se s
+                ponudom unutar 24 sata. Cijena je fiksna, bez skrivenih troškova.
               </p>
             </div>
             <ul className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -306,20 +301,23 @@ function Index() {
         <section id="usluge" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-sm font-semibold tracking-wider text-brand uppercase">Usluge</p>
+              <p className="text-sm font-semibold tracking-wider text-brand-strong uppercase">
+                Usluge
+              </p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
                 Što radimo
               </h2>
             </div>
             <p className="max-w-md text-muted-foreground">
-              Pet područja, jedan tim, jedan dogovor. Imate jednu osobu za kontakt od
-              ponude do predaje.
+              Pet područja, jedan tim, jedan dogovor. Imate jednu osobu za kontakt od ponude do
+              predaje.
             </p>
           </div>
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 sm:[&>article:last-child:nth-child(odd)]:col-span-2">
             {services.map((service) => {
               const Icon = serviceIcons[service.id];
+              const landing = landingForService(service.id);
               return (
                 <article
                   key={service.id}
@@ -354,6 +352,15 @@ function Index() {
                       </li>
                     ))}
                   </ul>
+                  {landing && (
+                    <Link
+                      to="/$landing"
+                      params={{ landing: landing.slug }}
+                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold underline underline-offset-4 hover:text-muted-foreground"
+                    >
+                      {landing.label} <ArrowUpRight size={15} aria-hidden />
+                    </Link>
+                  )}
                 </article>
               );
             })}
@@ -431,14 +438,16 @@ function Index() {
         {/* KAKO RADIMO */}
         <section id="kako-radimo" className="bg-muted/40 py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5">
-            <p className="text-sm font-semibold tracking-wider text-brand uppercase">Kako radimo</p>
+            <p className="text-sm font-semibold tracking-wider text-brand-strong uppercase">
+              Kako radimo
+            </p>
             <h2 className="mt-2 max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
               Od upita do gotovog posla u četiri koraka
             </h2>
             <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {processSteps.map((step, index) => (
                 <li key={step.title} className="rounded-xl border border-border bg-card p-6">
-                  <span className="font-display text-3xl font-extrabold text-brand">
+                  <span className="font-display text-3xl font-extrabold text-brand-strong">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-3 font-display text-lg font-bold tracking-tight">
@@ -454,7 +463,7 @@ function Index() {
         {/* PODRUČJA */}
         <section id="podrucja" className="bg-muted/40 py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5">
-            <p className="text-sm font-semibold tracking-wider text-brand uppercase">
+            <p className="text-sm font-semibold tracking-wider text-brand-strong uppercase">
               Područja rada
             </p>
             <h2 className="mt-2 max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
@@ -491,14 +500,16 @@ function Index() {
         <section id="o-nama" className="py-20 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-5 md:items-center">
             <div className="md:col-span-3">
-              <p className="text-sm font-semibold tracking-wider text-brand uppercase">O nama</p>
+              <p className="text-sm font-semibold tracking-wider text-brand-strong uppercase">
+                O nama
+              </p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
                 Tim kojem možete vjerovati
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Verdia su dva majstora, električar i kućni majstor, za Zagreb i Slavoniju. Radimo i za privatne osobe
-                koje renoviraju svoj dom, i za tvrtke koje trebaju pouzdanog izvođača za veće
-                projekte.
+                Verdia su dva majstora, električar i kućni majstor, za Zagreb i Slavoniju. Radimo i
+                za privatne osobe koje renoviraju svoj dom, i za tvrtke koje trebaju pouzdanog
+                izvođača za veće projekte.
               </p>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
                 Naš pristup je jednostavan:{" "}
@@ -517,7 +528,7 @@ function Index() {
                 { k: "Tim", l: "ne pojedinac" },
               ].map((stat) => (
                 <div key={stat.l} className="rounded-xl border border-border bg-card p-5">
-                  <div className="font-display text-3xl font-extrabold text-brand sm:text-4xl">
+                  <div className="font-display text-3xl font-extrabold text-brand-strong sm:text-4xl">
                     {stat.k}
                   </div>
                   <div className="mt-1 text-sm text-muted-foreground">{stat.l}</div>
@@ -530,7 +541,7 @@ function Index() {
         {/* ZAŠTO */}
         <section id="zasto" className="bg-muted/40 py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5">
-            <p className="text-sm font-semibold tracking-wider text-brand uppercase">
+            <p className="text-sm font-semibold tracking-wider text-brand-strong uppercase">
               Zašto Verdia
             </p>
             <h2 className="mt-2 max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
@@ -563,7 +574,7 @@ function Index() {
         {/* JAMSTVA */}
         <section id="jamstva" className="border-y border-border bg-muted/40 py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-5">
-            <p className="text-sm font-semibold tracking-wider text-brand uppercase">
+            <p className="text-sm font-semibold tracking-wider text-brand-strong uppercase">
               Naša jamstva
             </p>
             <h2 className="mt-2 max-w-2xl font-display text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
@@ -592,7 +603,7 @@ function Index() {
         {/* PITANJA */}
         <section id="pitanja" className="py-20 md:py-28">
           <div className="mx-auto max-w-3xl px-5">
-            <p className="text-sm font-semibold tracking-wider text-brand uppercase">
+            <p className="text-sm font-semibold tracking-wider text-brand-strong uppercase">
               Česta pitanja
             </p>
             <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
@@ -857,6 +868,21 @@ function Index() {
               tvrtke s kojima surađujemo.
             </p>
           )}
+          <nav
+            aria-label="Usluge u Zagrebu"
+            className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-6 text-sm"
+          >
+            {landingPages.map((page) => (
+              <Link
+                key={page.slug}
+                to="/$landing"
+                params={{ landing: page.slug }}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                {page.label}
+              </Link>
+            ))}
+          </nav>
           {/* Popis usluga i gradova u podnožju: dodatni tekstualni signal
               tražilici o opsegu posla i pokrivenosti. */}
           <p className="mt-8 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
@@ -967,7 +993,7 @@ function StickyBar() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => track("whatsapp_click", { location: "sticky_bar" })}
-        className="flex items-center justify-center gap-2 bg-[#25D366] py-4 text-sm font-bold text-white"
+        className="flex items-center justify-center gap-2 bg-[#25D366] py-4 text-sm font-bold text-brand-foreground"
       >
         <WhatsAppGlyph size={17} /> WhatsApp
       </a>

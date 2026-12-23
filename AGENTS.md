@@ -14,6 +14,9 @@ Key pieces:
 - `src/lib/structured-data.ts` — schema.org JSON-LD (`LocalBusiness`/
   `Electrician`, `Service`, `FAQPage`, `HowTo`, `WebSite`, `WebPage`),
   injected via the route's `script:ld+json` meta entry.
+- `src/lib/landing.ts` + `src/routes/$landing.tsx` — one Zagreb page per
+  service (`/elektricar-zagreb` etc.). They feed the sitemap, llms.txt and the
+  home page footer. One page per service, never per neighbourhood or town.
 - `src/routes/index.tsx` — the single-page marketing site and lead form.
 - `src/routes/api/contact.ts` — server route that validates and emails new
   leads via Resend. Requires the `RESEND_API_KEY` environment variable

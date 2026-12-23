@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { publishedPosts } from "@/lib/blog";
+import { landingPages } from "@/lib/landing";
 import { absoluteUrl, seo, siteUrl } from "@/lib/site";
 
 // ---------------------------------------------------------------------------
 // GET /sitemap.xml
 //
-// Stranica je jednostranična, pa je sitemap kratak, ali ga Google Search
-// Console traži i preko njega prati kada je sadržaj zadnji put mijenjan.
+// Google Search Console ga traži i preko njega prati kada je sadržaj zadnji
+// put mijenjan. Zato lastmod dolazi iz `updated` datuma uz sadržaj, a ne iz
+// trenutka pokretanja servera: datum koji se stalno mijenja Google ignorira.
 // Slike su navedene kroz image-sitemap proširenje kako bi fotografije radova
 // mogle završiti u Google Slikama.
 //
@@ -15,7 +17,7 @@ import { absoluteUrl, seo, siteUrl } from "@/lib/site";
 // (Sitemaps → dodaj "sitemap.xml").
 // ---------------------------------------------------------------------------
 
-const lastmod = new Date().toISOString().slice(0, 10);
+const lastmod = seo.updated;
 
 const images = [{ loc: absoluteUrl(seo.ogImage), caption: "Verdia, radovi na stanu" }];
 
@@ -36,6 +38,16 @@ ${images
   )
   .join("\n")}
   </url>
+${landingPages
+  .map(
+    (page) => `  <url>
+    <loc>${absoluteUrl(`/${page.slug}`)}</loc>
+    <lastmod>${page.updated}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>`,
+  )
+  .join("\n")}
   <url>
     <loc>${absoluteUrl("/blog")}</loc>
     <lastmod>${publishedPosts[0]?.updated ?? publishedPosts[0]?.date ?? lastmod}</lastmod>

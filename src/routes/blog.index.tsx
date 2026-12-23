@@ -53,9 +53,7 @@ function BlogIndex() {
                 <time dateTime={post.date} className="text-xs text-muted-foreground">
                   {formatPostDate(post.date)}
                 </time>
-                <h2 className="mt-1 font-display text-xl font-bold tracking-tight">
-                  {post.title}
-                </h2>
+                <h2 className="mt-1 font-display text-xl font-bold tracking-tight">{post.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {post.description}
                 </p>

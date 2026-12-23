@@ -15,6 +15,7 @@
  */
 
 import type { BlogPost } from "./blog";
+import type { LandingPage } from "./landing";
 import {
   absoluteUrl,
   business,
@@ -65,6 +66,54 @@ const serviceNodes = services.map((service) => ({
   },
 }));
 
+/** Zapis o tvrtki, isti na početnoj i na stranicama usluga. */
+const businessNode = {
+  // Electrician i HousePainter su schema.org podvrste LocalBusinessa
+  // konkretnija vrsta daje bolji rezultat za "električar Zagreb" nego
+  // generički LocalBusiness.
+  "@type": ["LocalBusiness", "Electrician", "HousePainter"],
+  "@id": BUSINESS_ID,
+  name: business.name,
+  description: seo.description,
+  slogan: business.tagline,
+  ...(hasCompany && {
+    legalName: company.legalName,
+    ...(company.oib && { taxID: company.oib }),
+  }),
+  url: siteUrl,
+  telephone: business.phoneE164,
+  email: business.email,
+  image: absoluteUrl(seo.ogImage),
+  logo: absoluteUrl("/icon-512.png"),
+  // Sjedište tvrtke iz company; pokrivenost područja ide kroz areaServed.
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "HR",
+    addressLocality: "Čepin",
+    postalCode: "31431",
+    streetAddress: "Ivana Gundulića 5",
+  },
+  areaServed,
+  knowsLanguage: ["hr"],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: business.phoneE164,
+    email: business.email,
+    contactType: "customer service",
+    areaServed: "HR",
+    availableLanguage: ["Croatian"],
+  },
+  ...(openingHoursSpecification.length > 0 ? { openingHoursSpecification } : {}),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Usluge",
+    itemListElement: services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: { "@id": `${siteUrl}/#usluga-${service.id}` },
+    })),
+  },
+};
+
 /**
  * Glavni zapis stranice. Sve je u jednom @graph-u i povezano preko @id-jeva,
  * pa Google vidi jednu tvrtku s više usluga umjesto nekoliko nepovezanih
@@ -73,52 +122,7 @@ const serviceNodes = services.map((service) => ({
 export const homePageJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      // Electrician i HousePainter su schema.org podvrste LocalBusinessa
-      // konkretnija vrsta daje bolji rezultat za "električar Zagreb" nego
-      // generički LocalBusiness.
-      "@type": ["LocalBusiness", "Electrician", "HousePainter"],
-      "@id": BUSINESS_ID,
-      name: business.name,
-      description: seo.description,
-      slogan: business.tagline,
-      ...(hasCompany && {
-        legalName: company.legalName,
-        ...(company.oib && { taxID: company.oib }),
-      }),
-      url: siteUrl,
-      telephone: business.phoneE164,
-      email: business.email,
-      image: absoluteUrl(seo.ogImage),
-      logo: absoluteUrl("/icon-512.png"),
-      // Sjedište tvrtke iz company; pokrivenost područja ide kroz areaServed.
-      address: {
-        "@type": "PostalAddress",
-        addressCountry: "HR",
-        addressLocality: "Čepin",
-        postalCode: "31431",
-        streetAddress: "Ivana Gundulića 5",
-      },
-      areaServed,
-      knowsLanguage: ["hr"],
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: business.phoneE164,
-        email: business.email,
-        contactType: "customer service",
-        areaServed: "HR",
-        availableLanguage: ["Croatian"],
-      },
-      ...(openingHoursSpecification.length > 0 ? { openingHoursSpecification } : {}),
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Usluge",
-        itemListElement: services.map((service) => ({
-          "@type": "Offer",
-          itemOffered: { "@id": `${siteUrl}/#usluga-${service.id}` },
-        })),
-      },
-    },
+    businessNode,
     ...serviceNodes,
     {
       "@type": "WebSite",
@@ -154,7 +158,8 @@ export const homePageJsonLd = {
       "@type": "HowTo",
       "@id": `${siteUrl}/#kako-radimo`,
       name: "Kako do ponude i izvedbe radova",
-      description: "Četiri koraka od upita do gotovog posla kod tvrtke Verdia, za Zagreb i Slavoniju.",
+      description:
+        "Četiri koraka od upita do gotovog posla kod tvrtke Verdia, za Zagreb i Slavoniju.",
       inLanguage: "hr-HR",
       step: processSteps.map((step, index) => ({
         "@type": "HowToStep",
@@ -210,6 +215,57 @@ export const blogPostJsonLd = (post: BlogPost) => {
             },
           ]
         : []),
+    ],
+  };
+};
+
+/** JSON-LD za stranicu usluge u Zagrebu: tvrtka, usluga, pitanja i putanja. */
+export const landingPageJsonLd = (page: LandingPage) => {
+  const url = absoluteUrl(`/${page.slug}`);
+  const zagreb = serviceAreas[0].cities;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      businessNode,
+      {
+        "@type": "Service",
+        "@id": `${url}#usluga`,
+        name: page.h1,
+        serviceType: page.serviceType,
+        description: page.lead,
+        url,
+        provider: { "@id": BUSINESS_ID },
+        areaServed: areaServed.filter((city) => zagreb.includes(city.name)),
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: page.title,
+        description: page.description,
+        dateModified: page.updated,
+        inLanguage: "hr-HR",
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": `${url}#usluga` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#pitanja`,
+        inLanguage: "hr-HR",
+        isPartOf: { "@id": `${url}#webpage` },
+        mainEntity: page.faq.map((entry) => ({
+          "@type": "Question",
+          name: entry.q,
+          acceptedAnswer: { "@type": "Answer", text: entry.a },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: business.name, item: siteUrl },
+          { "@type": "ListItem", position: 2, name: page.label, item: url },
+        ],
+      },
     ],
   };
 };

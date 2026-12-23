@@ -15,6 +15,7 @@ import { Route as PrivatnostRouteImport } from './routes/privatnost'
 import { Route as PravneInformacijeRouteImport } from './routes/pravne-informacije'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as LandingRouteImport } from './routes/$landing'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -51,6 +52,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LandingRoute = LandingRouteImport.update({
+  id: '/$landing',
+  path: '/$landing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -91,6 +97,7 @@ const ApiAdminCalendarRoute = ApiAdminCalendarRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$landing': typeof LandingRoute
   '/admin': typeof AdminRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/pravne-informacije': typeof PravneInformacijeRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$landing': typeof LandingRoute
   '/admin': typeof AdminRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/pravne-informacije': typeof PravneInformacijeRoute
@@ -122,6 +130,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$landing': typeof LandingRoute
   '/admin': typeof AdminRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/pravne-informacije': typeof PravneInformacijeRoute
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$landing'
     | '/admin'
     | '/llms.txt'
     | '/pravne-informacije'
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$landing'
     | '/admin'
     | '/llms.txt'
     | '/pravne-informacije'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/$landing'
     | '/admin'
     | '/llms.txt'
     | '/pravne-informacije'
@@ -185,6 +197,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LandingRoute: typeof LandingRoute
   AdminRoute: typeof AdminRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   PravneInformacijeRoute: typeof PravneInformacijeRoute
@@ -243,6 +256,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$landing': {
+      id: '/$landing'
+      path: '/$landing'
+      fullPath: '/$landing'
+      preLoaderRoute: typeof LandingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -297,6 +317,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LandingRoute: LandingRoute,
   AdminRoute: AdminRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   PravneInformacijeRoute: PravneInformacijeRoute,
