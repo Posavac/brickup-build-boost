@@ -3,7 +3,15 @@ import { CheckCircle2, Phone } from "lucide-react";
 
 import { getPost } from "@/lib/blog";
 import { getLandingPage, landingPages } from "@/lib/landing";
-import { absoluteUrl, business, guarantees, seo, services, whatsappHref } from "@/lib/site";
+import {
+  absoluteUrl,
+  business,
+  guarantees,
+  seo,
+  services,
+  teamSentence,
+  whatsappHref,
+} from "@/lib/site";
 import { landingPageJsonLd } from "@/lib/structured-data";
 import { track } from "@/lib/track";
 
@@ -98,6 +106,9 @@ function LandingPageView() {
 
         <section className="mt-12">
           <h2 className="font-display text-2xl font-bold tracking-tight">Na što se obvezujemo</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            {teamSentence} Imate jednu osobu za kontakt od ponude do predaje.
+          </p>
           <dl className="mt-4 grid gap-4 sm:grid-cols-3">
             {guarantees.map((g) => (
               <div key={g.title} className="rounded-xl border border-border bg-card p-5">

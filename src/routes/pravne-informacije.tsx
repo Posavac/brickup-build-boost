@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { absoluteUrl, business, company } from "@/lib/site";
+import { absoluteUrl, business, company, teamSentence } from "@/lib/site";
 
 // ---------------------------------------------------------------------------
 // /pravne-informacije
@@ -58,8 +58,8 @@ function LegalInfo() {
             <h2>Pružatelj usluge</h2>
             <p>
               {business.name} je naziv pod kojim posluje {company.legalName || business.name}
-              {company.legalName.endsWith(".") ? "" : "."} Radove izvode registrirani obrtnici i
-              tvrtke s kojima surađujemo, a za dogovor, ponudu i komunikaciju s vama odgovaramo mi.
+              {company.legalName.endsWith(".") ? "" : "."} {teamSentence} Za dogovor, ponudu i
+              komunikaciju s vama odgovaramo mi.
             </p>
             <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
               {rows.map(([label, value]) => (

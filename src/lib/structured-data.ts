@@ -76,6 +76,8 @@ const businessNode = {
   name: business.name,
   description: seo.description,
   slogan: business.tagline,
+  // Dva majstora koji izvode radove (vidi teamSentence u site.ts).
+  numberOfEmployees: { "@type": "QuantitativeValue", value: 2 },
   ...(hasCompany && {
     legalName: company.legalName,
     ...(company.oib && { taxID: company.oib }),

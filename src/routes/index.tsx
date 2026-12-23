@@ -36,6 +36,7 @@ import {
   serviceAreas,
   services,
   siteUrl,
+  teamSentence,
   whatsappHref,
 } from "@/lib/site";
 import { landingForService, landingPages } from "@/lib/landing";
@@ -864,8 +865,7 @@ function Index() {
               {business.name} je usluga tvrtke {company.legalName}
               {company.address && `, ${company.address}`}
               {company.oib && `, OIB ${company.oib}`}
-              {company.registry && `, ${company.registry}`}. Radove izvode registrirani obrtnici i
-              tvrtke s kojima surađujemo.
+              {company.registry && `, ${company.registry}`}. {teamSentence}
             </p>
           )}
           <nav

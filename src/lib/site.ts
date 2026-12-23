@@ -86,6 +86,12 @@ export const company = {
   director: "Zvonimir Kišurek",
 };
 
+/**
+ * Tko stvarno izvodi radove. Ista rečenica stoji u podnožju, na stranici s
+ * podacima o tvrtki i na stranicama usluga, da se nigdje ne proturječe.
+ */
+export const teamSentence = "Radove izvode naša dva majstora, električar i kućni majstor.";
+
 export const hasCompany = company.legalName.trim() !== "";
 
 /** Tko je voditelj obrade osobnih podataka iz obrasca. */
