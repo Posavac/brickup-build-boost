@@ -29,6 +29,7 @@ import {
   faq,
   hasCompany,
   flooringPackage,
+  googleProfiles,
   guarantees,
   navLinks,
   processSteps,
@@ -508,9 +509,9 @@ function Index() {
                 Tim kojem možete vjerovati
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Verdia su dva majstora, električar i kućni majstor, za Zagreb i Slavoniju. Radimo i
-                za privatne osobe koje renoviraju svoj dom, i za tvrtke koje trebaju pouzdanog
-                izvođača za veće projekte.
+                Verdia su dva majstora, električar i kućni majstor. Jedan je u Zagrebu, drugi u
+                Osijeku, pa pokrivamo Zagreb i Slavoniju. Radimo i za privatne osobe koje renoviraju
+                svoj dom, i za tvrtke koje trebaju pouzdanog izvođača za veće projekte.
               </p>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
                 Naš pristup je jednostavan:{" "}
@@ -581,6 +582,16 @@ function Index() {
             <h2 className="mt-2 max-w-2xl font-display text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
               Tri stvari na koje se možete osloniti
             </h2>
+            <p className="mt-4">
+              <a
+                href={googleProfiles.zagreb}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline underline-offset-4 hover:text-muted-foreground"
+              >
+                Pročitajte recenzije na Googleu
+              </a>
+            </p>
 
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {guarantees.map((g) => {

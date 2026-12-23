@@ -22,7 +22,7 @@ const body = `# ${business.name}
 > ${seo.description}
 
 ${business.name} je tim od dva majstora koji izvodi električarske radove i završne obrte za privatne
-osobe i tvrtke na području Zagreba i Slavonije. Radove izvode vlasnik (električar) i njegov kolega, a klijent ima jednu osobu za kontakt.
+osobe i tvrtke na području Zagreba i Slavonije. Radove izvode vlasnik (električar) i njegov kolega, jedan iz Zagreba, a drugi iz Osijeka. Klijent ima jednu osobu za kontakt.
 
 ## Kontakt
 

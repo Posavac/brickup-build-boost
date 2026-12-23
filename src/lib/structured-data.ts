@@ -21,6 +21,7 @@ import {
   business,
   company,
   faq,
+  googleProfiles,
   hasCompany,
   processSteps,
   seo,
@@ -77,6 +78,7 @@ const businessNode = {
   description: seo.description,
   slogan: business.tagline,
   // Dva majstora koji izvode radove (vidi teamSentence u site.ts).
+  sameAs: Object.values(googleProfiles),
   numberOfEmployees: { "@type": "QuantitativeValue", value: 2 },
   ...(hasCompany && {
     legalName: company.legalName,

@@ -6,6 +6,7 @@ import { getLandingPage, landingPages } from "@/lib/landing";
 import {
   absoluteUrl,
   business,
+  googleProfiles,
   guarantees,
   seo,
   services,
@@ -108,6 +109,16 @@ function LandingPageView() {
           <h2 className="font-display text-2xl font-bold tracking-tight">Na što se obvezujemo</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
             {teamSentence} Imate jednu osobu za kontakt od ponude do predaje.
+          </p>
+          <p className="mt-3">
+            <a
+              href={googleProfiles.zagreb}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-4 hover:text-muted-foreground"
+            >
+              Pročitajte recenzije na Googleu
+            </a>
           </p>
           <dl className="mt-4 grid gap-4 sm:grid-cols-3">
             {guarantees.map((g) => (
