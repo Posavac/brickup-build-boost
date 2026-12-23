@@ -113,9 +113,10 @@ export const dataController = hasCompany ? company.legalName : business.name;
 export const seo = {
   /** Datum zadnje bitne izmjene početne stranice (YYYY-MM-DD), ide u sitemap. */
   updated: "2026-12-23",
-  title: "Električar i majstori za Zagreb i Slavoniju | Verdia",
+  // Zagreb je u prvom planu; Slavonija ostaje navedena kao drugo područje.
+  title: "Majstori Zagreb: struja, bojanje i podovi | Verdia",
   description:
-    "Električarski radovi, elektroinstalacije, gletanje, soboslikarstvo i kućni majstor za Zagreb i Slavoniju. Besplatna ponuda, odgovor u 24 sata. Nazovite 091 359 2825.",
+    "Majstori za Zagreb i okolicu: električar, gletanje, bojanje, laminat i vinil te kućni majstor. Besplatna ponuda u 24 sata. Radimo i u Slavoniji.",
   ogImage: "/og-image.jpg",
 };
 

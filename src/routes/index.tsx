@@ -110,8 +110,8 @@ const reasons = [
   },
   {
     icon: MapPin,
-    title: "Pokrivamo dvije regije",
-    desc: "Zagreb s okolicom i cijela Slavonija. Odgovor i besplatna ponuda u 24 sata.",
+    title: "Majstor u Zagrebu",
+    desc: "Pokrivamo cijeli Zagreb i okolicu, a drugi majstor radi iz Osijeka za Slavoniju. Odgovor i besplatna ponuda u 24 sata.",
   },
   {
     icon: Building2,
@@ -237,13 +237,13 @@ function Index() {
           <div className="relative mx-auto max-w-6xl px-5 pt-20 pb-20 md:pt-28 md:pb-28">
             <div className="max-w-3xl">
               <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium tracking-wider text-white/70 uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Zagreb &amp; Slavonija
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Zagreb i okolica
               </p>
               {/* Jedan H1 na stranici, s glavnim pojmom i lokacijom, to je
                   najjači signal tražilici o čemu je stranica. */}
               <h1 className="mt-5 font-display text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl md:text-6xl">
                 Električarski radovi i završni obrti{" "}
-                <span className="text-brand">za Zagreb i Slavoniju</span>
+                <span className="text-brand">u Zagrebu i okolici</span>
               </h1>
               <p className="mt-5 font-display text-xl font-bold tracking-tight text-white/90">
                 {business.tagline}
@@ -251,7 +251,7 @@ function Index() {
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
                 Kompletne elektroinstalacije, adaptacije, rasvjeta i zamjena osigurača, gletanje,
                 soboslikarstvo i usluge kućnog majstora, sve od jednog tima. Besplatna ponuda,
-                odgovor na upit unutar 24 sata.
+                odgovor na upit unutar 24 sata. Radimo i u Slavoniji.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -833,7 +833,7 @@ function Index() {
             <div>
               <Logo className="text-lg" />
               <p className="mt-2 text-sm text-muted-foreground">
-                {business.tagline} Zagreb &amp; Slavonija.
+                {business.tagline} Zagreb i Slavonija.
               </p>
             </div>
             <div className="space-y-1 text-sm text-muted-foreground sm:text-center">
