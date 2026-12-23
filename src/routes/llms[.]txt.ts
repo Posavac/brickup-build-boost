@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { publishedPosts } from "@/lib/blog";
+import { landingPages } from "@/lib/landing";
 import { absoluteUrl, business, faq, seo, serviceAreas, services, siteUrl } from "@/lib/site";
 
 // ---------------------------------------------------------------------------
@@ -41,6 +42,10 @@ ${service.long}
 ${service.items.map((item) => `- ${item}`).join("\n")}`,
   )
   .join("\n\n")}
+
+## Usluge u Zagrebu
+
+${landingPages.map((page) => `- [${page.h1}](${absoluteUrl(`/${page.slug}`)}): ${page.description}`).join("\n")}
 
 ## Područja rada
 
