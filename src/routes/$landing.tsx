@@ -108,7 +108,7 @@ function LandingPageView() {
         <section className="mt-12">
           <h2 className="font-display text-2xl font-bold tracking-tight">Na što se obvezujemo</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            {teamSentence} Imate jednu osobu za kontakt od ponude do predaje.
+            {page.team ?? teamSentence} Imate jednu osobu za kontakt od ponude do predaje.
           </p>
           <p className="mt-3">
             <a
