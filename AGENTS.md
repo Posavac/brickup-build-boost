@@ -1,7 +1,7 @@
 # Verdia — agent notes
 
 This is a TanStack Start (React) site for a craftsman/handyman business
-serving Zagreb and Slavonia. See `README.md` for the file-based routing
+serving mainly Zagreb and Slavonia, and all of Croatia by arrangement. See `README.md` for the file-based routing
 conventions used in `src/routes/`.
 
 Key pieces:
@@ -14,8 +14,8 @@ Key pieces:
 - `src/lib/structured-data.ts` — schema.org JSON-LD (`LocalBusiness`/
   `Electrician`, `Service`, `FAQPage`, `HowTo`, `WebSite`, `WebPage`),
   injected via the route's `script:ld+json` meta entry.
-- `src/lib/landing.ts` + `src/routes/$landing.tsx` — one Zagreb page per
-  service (`/elektricar-zagreb` etc.). They feed the sitemap, llms.txt and the
+- `src/lib/landing.ts` + `src/routes/$landing.tsx` — one page per
+  service (`/elektricar-zagreb` etc.; `/solarne-elektrane` covers all of Croatia). They feed the sitemap, llms.txt and the
   home page footer. One page per service, never per neighbourhood or town.
 - `src/routes/index.tsx` — the single-page marketing site and lead form.
 - `src/routes/api/contact.ts` — server route that validates and emails new

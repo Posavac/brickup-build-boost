@@ -2,7 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { publishedPosts } from "@/lib/blog";
 import { landingPages } from "@/lib/landing";
-import { absoluteUrl, business, faq, seo, serviceAreas, services, siteUrl } from "@/lib/site";
+import {
+  absoluteUrl,
+  business,
+  coverageSentence,
+  faq,
+  seo,
+  serviceAreas,
+  services,
+  siteUrl,
+  teamSentence,
+} from "@/lib/site";
 
 // ---------------------------------------------------------------------------
 // GET /llms.txt
@@ -21,8 +31,8 @@ const body = `# ${business.name}
 
 > ${seo.description}
 
-${business.name} je tim od dva majstora koji izvodi električarske radove i završne obrte za privatne
-osobe i tvrtke na području Zagreba i Slavonije. Radove izvode vlasnik (električar) i njegov kolega, jedan iz Zagreba, a drugi iz Osijeka. Klijent ima jednu osobu za kontakt.
+${business.name} izvodi električarske radove, solarne elektrane ključ u ruke i završne obrte za privatne
+osobe i tvrtke. ${teamSentence} ${coverageSentence} Klijent ima jednu osobu za kontakt.
 
 ## Kontakt
 
@@ -43,13 +53,14 @@ ${service.items.map((item) => `- ${item}`).join("\n")}`,
   )
   .join("\n\n")}
 
-## Usluge u Zagrebu
+## Stranice usluga
 
 ${landingPages.map((page) => `- [${page.h1}](${absoluteUrl(`/${page.slug}`)}): ${page.description}`).join("\n")}
 
 ## Područja rada
 
 ${serviceAreas.map((area) => `- **${area.region}:** ${area.cities.join(", ")}`).join("\n")}
+- **Ostatak Hrvatske:** po dogovoru
 
 ## Kako do ponude
 

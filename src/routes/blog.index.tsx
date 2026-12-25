@@ -7,7 +7,7 @@ import { absoluteUrl, business, seo } from "@/lib/site";
 
 const title = `Blog: savjeti o elektroinstalacijama, podovima i adaptaciji | ${business.name}`;
 const description =
-  "Savjeti majstora za Zagreb i Slavoniju: elektroinstalacije, gletanje, bojanje te postavljanje laminata i vinila.";
+  "Savjeti majstora: elektroinstalacije, gletanje, bojanje te postavljanje laminata i vinila.";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({

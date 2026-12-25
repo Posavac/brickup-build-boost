@@ -1,7 +1,9 @@
 // ---------------------------------------------------------------------------
-// Stranice usluga za Zagreb (/elektricar-zagreb, /soboslikar-zagreb ...)
+// Stranice usluga (/elektricar-zagreb, /soboslikar-zagreb, /solarne-elektrane ...)
 //
-// Početna stranica pokriva pet usluga i dvije regije, pa je preopćenita da bi
+// Većina pokriva Zagreb. Stranica s `area: "hrvatska"` vrijedi za cijelu zemlju.
+//
+// Početna stranica pokriva sve usluge i cijelu Hrvatsku, pa je preopćenita da bi
 // se probila za pojedinačnu pretragu poput "električar Zagreb". Zato svaka
 // usluga koju ljudi u Zagrebu stvarno traže ima svoju stranicu.
 //
@@ -42,6 +44,8 @@ export type LandingPage = {
   description: string;
   h1: string;
   lead: string;
+  /** Područje u strukturiranim podacima. Bez vrijednosti: Zagreb i okolica. */
+  area?: "hrvatska";
   /** schema.org serviceType. */
   serviceType: string;
   /** Id-evi usluga iz site.ts čiji se popis radova prikazuje na stranici. */
@@ -150,6 +154,95 @@ export const landingPages: LandingPage[] = [
       },
     ],
     team: "Električarske radove u Zagrebu izvodi naš tim električara i tehničara elektrotehnike.",
+    updated: "2026-12-25",
+  },
+  {
+    slug: "solarne-elektrane",
+    label: "Solarne elektrane",
+    title: "Solarne elektrane ključ u ruke, cijela Hrvatska | Verdia",
+    description:
+      "Solarne elektrane ključ u ruke: projekt, ugradnja panela i invertera, spajanje i puštanje u pogon. Zagreb, Slavonija i cijela Hrvatska. Besplatna ponuda.",
+    h1: "Solarne elektrane ključ u ruke",
+    lead: `Verdia projektira i ugrađuje solarne elektrane u Zagrebu, Slavoniji i po dogovoru u cijeloj Hrvatskoj. Posao vodimo od projekta do puštanja u pogon: projekt izrađuju naši inženjeri, a ugradnju i spajanje naši električari. Ponuda je besplatna, a na upit odgovaramo unutar 24 sata. Telefon: ${business.phoneDisplay}.`,
+    area: "hrvatska",
+    serviceType: "Projektiranje i ugradnja solarnih elektrana",
+    services: ["solarne-elektrane"],
+    photos: [
+      {
+        file: "solarni-inverter-ormaric",
+        alt: "Huawei inverter i zatvoren razvodni ormarić na fasadi kuće",
+        caption: "Inverter i razvodni ormarić na fasadi",
+      },
+      {
+        file: "solarna-elektrana-ormar",
+        alt: "Otvoren razvodni ormar ispod solarnih panela postavljenih na tlu",
+        caption: "Razvodni ormar uz solarnu elektranu na tlu",
+      },
+      {
+        file: "solarni-inverter-growatt",
+        alt: "Growatt inverter ispod limene nadstrešnice, s kablovima u kanalu",
+        caption: "Veći inverter pod nadstrešnicom",
+      },
+      {
+        file: "solarni-inverter-potkrovlje",
+        alt: "Huawei inverter i otvoren ormarić sa zaštitom u potkrovlju",
+        caption: "Inverter i zaštita u potkrovlju, tijekom ugradnje",
+      },
+    ],
+    sections: [
+      {
+        h2: "Kako ide posao, od upita do struje s krova",
+        items: [
+          "Pošaljete lokaciju, fotografiju krova i razvodnog ormarića te zadnji račun za struju",
+          "Pregledamo krov i instalaciju i predložimo snagu elektrane prema vašoj potrošnji",
+          "Dobijete ponudu po stavkama, prije nego što se na išta obvežete",
+          "Naši inženjeri izrađuju projekt",
+          "Zahtjev za priključenje rješava se s HEP ODS-om, koji odobrava spajanje na mrežu",
+          "Ugrađujemo panele, inverter i zaštitu te elektranu ispitamo i pustimo u pogon",
+        ],
+      },
+      {
+        h2: "O čemu ovisi cijena solarne elektrane",
+        paragraphs: [
+          "Najviše o snazi elektrane, vrsti i nagibu krova, odabranim panelima i inverteru te stanju postojeće instalacije. Stariji razvodni ormarić ponekad treba zamijeniti prije spajanja, a to radimo mi, pa ne trebate drugog električara.",
+          "Zato ne objavljujemo paušalnu cijenu. Uz račun za struju i fotografiju krova dobivate konkretan iznos po stavkama.",
+        ],
+      },
+      {
+        h2: "Koliku elektranu odabrati",
+        paragraphs: [
+          "Stari obračun viška struje zadržala su kućanstva koja su zahtjev za priključenje predala do 31. prosinca 2025. Za nove elektrane vrijede druga pravila, pa se više isplati struja koju potrošite dok se proizvodi. Zato snagu biramo prema stvarnoj potrošnji, a ne prema tome koliko panela stane na krov.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Što znači ključ u ruke?",
+        a: "Da cijeli posao vodimo mi: pregled, projekt, ugradnju, spajanje i puštanje u pogon. Imate jedan dogovor i jednu osobu za kontakt.",
+      },
+      {
+        q: "Tko izrađuje projekt solarne elektrane?",
+        a: "Naši inženjeri. Projekt i izvedba su u istom timu, pa se ono što je nacrtano poklapa s onim što se ugrađuje.",
+      },
+      {
+        q: "U kojim dijelovima Hrvatske ugrađujete solare?",
+        a: "Najčešće u Zagrebu s okolicom i u Slavoniji, a po dogovoru u cijeloj Hrvatskoj. Javite nam lokaciju i odmah ćemo reći možemo li doći.",
+      },
+      {
+        q: "Smije li se solarna elektrana spojiti bez odobrenja HEP-a?",
+        a: "Ne. Spajanje na mrežu mora odobriti HEP ODS. U nekim mjestima mreža ima ograničen kapacitet, pa to treba provjeriti prije kupnje opreme.",
+      },
+      {
+        q: "Postoje li poticaji za solarne elektrane?",
+        a: "Fond za zaštitu okoliša i energetsku učinkovitost povremeno objavljuje javne pozive za solare na obiteljskim kućama. Uvjeti i rokovi se mijenjaju, pa prije odluke provjerite važeći poziv na fzoeu.hr.",
+      },
+      {
+        q: "Kakvo je jamstvo?",
+        a: "Na naše radove dajemo 2 godine jamstva. Za panele i inverter vrijedi jamstvo proizvođača, a rokovi ovise o odabranoj opremi.",
+      },
+    ],
+    posts: [],
+    team: "Projekt izrađuju naši inženjeri, a elektranu ugrađuju i spajaju naši električari i tehničari elektrotehnike.",
     updated: "2026-12-25",
   },
   {
@@ -354,6 +447,6 @@ export const landingPages: LandingPage[] = [
 
 export const getLandingPage = (slug: string) => landingPages.find((page) => page.slug === slug);
 
-/** Stranica za Zagreb koja pokriva zadanu uslugu iz site.ts. */
+/** Stranica koja pokriva zadanu uslugu iz site.ts. */
 export const landingForService = (serviceId: string) =>
   landingPages.find((page) => page.services.includes(serviceId));
