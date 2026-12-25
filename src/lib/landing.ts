@@ -25,6 +25,13 @@ export type LandingSection = {
   items?: string[];
 };
 
+export type LandingPhoto = {
+  /** Datoteka u public/images/radovi/, bez "-480.webp" / "-900.webp" (omjer 3:4). */
+  file: string;
+  alt: string;
+  caption: string;
+};
+
 export type LandingPage = {
   slug: string;
   /** Kratki naziv za poveznice, npr. "Električar Zagreb". */
@@ -43,11 +50,22 @@ export type LandingPage = {
   faq: Array<{ q: string; a: string }>;
   /** Slugovi povezanih članaka iz blog.ts. */
   posts: string[];
+  /**
+   * Fotografije stvarnih Verdijinih radova. Bez lica, adresa i serijskih
+   * brojeva; mjesto pišemo samo ako znamo gdje je posao izveden.
+   */
+  photos?: LandingPhoto[];
+  /** Tko izvodi radove, ako se razlikuje od `teamSentence` u site.ts. */
+  team?: string;
   /** YYYY-MM-DD, promijeni kad bitno izmijeniš tekst. */
   updated: string;
 };
 
 const packagePrice = `${flooringPackage.priceFrom} stambene površine, ${flooringPackage.priceNote}`;
+
+/** Putanja fotografije radova u jednoj od dvije spremljene širine. */
+export const photoSrc = (photo: LandingPhoto, width: 480 | 900) =>
+  `/images/radovi/${photo.file}-${width}.webp`;
 
 export const landingPages: LandingPage[] = [
   {
@@ -57,7 +75,7 @@ export const landingPages: LandingPage[] = [
     description:
       "Električar za Zagreb i okolicu: nove elektroinstalacije, zamjena osigurača i ormarića, rasvjeta i kvarovi. Besplatna ponuda, odgovor u 24 sata.",
     h1: "Električar u Zagrebu",
-    lead: `Verdia izvodi električarske radove u Zagrebu i okolici: nove elektroinstalacije, zamjenu starih instalacija i razvodnih ormarića, ugradnju utičnica, prekidača i rasvjete te otklanjanje kvarova. Ponuda je besplatna, na upit odgovaramo unutar 24 sata, a na radove dajemo 2 godine jamstva. Telefon: ${business.phoneDisplay}.`,
+    lead: `Verdia izvodi električarske radove u Zagrebu i okolici: nove elektroinstalacije, zamjenu starih instalacija i razvodnih ormarića, ugradnju utičnica, prekidača i rasvjete te otklanjanje kvarova. Radove izvodi tim električara i tehničara elektrotehnike. Ponuda je besplatna, na upit odgovaramo unutar 24 sata, a na radove dajemo 2 godine jamstva. Telefon: ${business.phoneDisplay}.`,
     serviceType: "Električarski radovi",
     services: ["elektroinstalacije"],
     sections: [
@@ -78,6 +96,10 @@ export const landingPages: LandingPage[] = [
     ],
     faq: [
       {
+        q: "Tko izvodi električarske radove?",
+        a: "Verdijin tim električara i tehničara elektrotehnike. Imate jednu osobu za kontakt od ponude do predaje radova.",
+      },
+      {
         q: "Koliko brzo električar može doći u Zagrebu?",
         a: `Na upite odgovaramo unutar 24 sata i tada dogovaramo termin dolaska. Ako vam se žuri, nazovite izravno na ${business.phoneDisplay}.`,
       },
@@ -95,7 +117,40 @@ export const landingPages: LandingPage[] = [
       },
     ],
     posts: ["kada-obnoviti-elektroinstalaciju-u-stanu"],
-    updated: "2026-12-23",
+    photos: [
+      {
+        file: "razvodni-ormaric-prije",
+        alt: "Prazan ugradni razvodni ormarić u zidu s nespojenim kablovima",
+        caption: "Prije: prazan ormarić i nespojeni kablovi",
+      },
+      {
+        file: "razvodni-ormaric-poslije",
+        alt: "Isti razvodni ormarić s ugrađenim osiguračima i zaštitnim sklopkama",
+        caption: "Poslije: osigurači ugrađeni i spojeni",
+      },
+      {
+        file: "osiguraci-prije",
+        alt: "Otvoren ormarić s osiguračima i odspojenim vodičima koji vise",
+        caption: "Prije: odspojeni vodiči",
+      },
+      {
+        file: "osiguraci-poslije",
+        alt: "Isti ormarić s tri reda osigurača i spojenim vodičima",
+        caption: "Poslije: vodiči spojeni i posloženi",
+      },
+      {
+        file: "vanjski-razvodni-ormar",
+        alt: "Otvoren samostojeći razvodni ormar s prekidačima i sabirnicama uz vanjski zid",
+        caption: "Vanjski razvodni ormar",
+      },
+      {
+        file: "upravljacki-ormar",
+        alt: "Upravljački ormar s osiguračima, relejima i označenim stezaljkama",
+        caption: "Upravljački ormar s označenim vodičima",
+      },
+    ],
+    team: "Električarske radove u Zagrebu izvodi naš tim električara i tehničara elektrotehnike.",
+    updated: "2026-12-25",
   },
   {
     slug: "soboslikar-zagreb",

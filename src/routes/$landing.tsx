@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { CheckCircle2, Phone } from "lucide-react";
 
 import { getPost } from "@/lib/blog";
-import { getLandingPage, landingPages } from "@/lib/landing";
+import { getLandingPage, landingPages, photoSrc } from "@/lib/landing";
 import {
   absoluteUrl,
   business,
@@ -93,6 +93,36 @@ function LandingPageView() {
           </section>
         ))}
 
+        {page.photos && (
+          <section className="mt-12">
+            <h2 className="font-display text-2xl font-bold tracking-tight">
+              Primjeri naših radova
+            </h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5">
+              {page.photos.map((photo) => (
+                <li key={photo.file}>
+                  <figure>
+                    <img
+                      src={photoSrc(photo, 900)}
+                      srcSet={`${photoSrc(photo, 480)} 480w, ${photoSrc(photo, 900)} 900w`}
+                      sizes="(min-width: 768px) 354px, 46vw"
+                      width={900}
+                      height={1200}
+                      loading="lazy"
+                      decoding="async"
+                      alt={photo.alt}
+                      className="h-auto w-full rounded-xl border border-border"
+                    />
+                    <figcaption className="mt-2 text-sm text-muted-foreground">
+                      {photo.caption}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {page.sections.map((section) => (
           <section key={section.h2} className="mt-12">
             <h2 className="font-display text-2xl font-bold tracking-tight">{section.h2}</h2>
@@ -108,7 +138,7 @@ function LandingPageView() {
         <section className="mt-12">
           <h2 className="font-display text-2xl font-bold tracking-tight">Na što se obvezujemo</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            {teamSentence} Imate jednu osobu za kontakt od ponude do predaje.
+            {page.team ?? teamSentence} Imate jednu osobu za kontakt od ponude do predaje.
           </p>
           <p className="mt-3">
             <a
