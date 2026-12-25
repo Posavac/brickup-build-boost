@@ -98,8 +98,8 @@ function BlogPostPage() {
             {service ? `${service.title}: besplatna ponuda` : "Besplatna ponuda"}
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Radimo u Zagrebu i Slavoniji. Odgovaramo unutar 24 sata, a ponuda je besplatna i bez
-            obveze.
+            Radimo u Zagrebu, Slavoniji i po dogovoru u cijeloj Hrvatskoj. Odgovaramo unutar 24
+            sata, a ponuda je besplatna i bez obveze.
           </p>
           <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
             <a

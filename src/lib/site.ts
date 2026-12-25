@@ -91,7 +91,7 @@ export const company = {
  * podacima o tvrtki i na stranicama usluga, da se nigdje ne proturječe.
  */
 export const teamSentence =
-  "Radove izvode naša dva majstora, električar i kućni majstor. Jedan je u Zagrebu, drugi u Osijeku.";
+  "Radove izvodi naš tim: električari, tehničari elektrotehnike, inženjeri i kućni majstor. Radimo iz Zagreba i Osijeka.";
 
 /**
  * Google Business profili, po jedan za svaku bazu. Idu u strukturirane podatke
@@ -112,13 +112,18 @@ export const dataController = hasCompany ? company.legalName : business.name;
 
 export const seo = {
   /** Datum zadnje bitne izmjene početne stranice (YYYY-MM-DD), ide u sitemap. */
-  updated: "2026-12-23",
-  // Zagreb je u prvom planu; Slavonija ostaje navedena kao drugo područje.
-  title: "Majstori Zagreb: struja, bojanje i podovi | Verdia",
+  updated: "2026-12-25",
+  // Početna govori o cijeloj Hrvatskoj; pretrage po gradu pokrivaju stranice
+  // usluga za Zagreb (landing.ts).
+  title: "Električar, solari i završni radovi u Hrvatskoj | Verdia",
   description:
-    "Majstori za Zagreb i okolicu: električar, gletanje, bojanje, laminat i vinil te kućni majstor. Besplatna ponuda u 24 sata. Radimo i u Slavoniji.",
+    "Električarski radovi, solarne elektrane ključ u ruke, gletanje, bojanje i podovi. Zagreb, Slavonija i po dogovoru cijela Hrvatska. Ponuda u 24 sata.",
   ogImage: "/og-image.jpg",
 };
+
+/** Dokle dolazimo izvan navedenih gradova. Ista rečenica stoji svugdje. */
+export const coverageSentence =
+  "Najčešće radimo u Zagrebu s okolicom i u Slavoniji, a po dogovoru dolazimo u cijelu Hrvatsku.";
 
 /** Grupe gradova, koriste se i u tekstu i u `areaServed` za Google. */
 export const serviceAreas = [
@@ -173,7 +178,7 @@ export const services: Service[] = [
     accusative: "električarske radove",
     short:
       "Kompletne elektroinstalacije, adaptacije, zamjena osigurača, utičnica i prekidača, montaža rasvjete te otklanjanje kvarova. Izrađujemo i elektrotehničke projekte za sve vrste elektroinstalacija.",
-    long: "Izvodimo nove elektroinstalacije i obnavljamo postojeće u stanovima, kućama i poslovnim prostorima na području Zagreba i Slavonije. Radimo zamjenu dotrajalih instalacija i razvodnih ormarića, ugradnju utičnica, prekidača i rasvjete te traženje i otklanjanje kvarova. Uz izvedbu izrađujemo i elektrotehničke projekte za sve vrste elektroinstalacija.",
+    long: "Izvodimo nove elektroinstalacije i obnavljamo postojeće u stanovima, kućama i poslovnim prostorima. Radimo zamjenu dotrajalih instalacija i razvodnih ormarića, ugradnju utičnica, prekidača i rasvjete te traženje i otklanjanje kvarova. Uz izvedbu izrađujemo i elektrotehničke projekte za sve vrste elektroinstalacija.",
     items: [
       "Nove elektroinstalacije u stanovima, kućama i poslovnim prostorima",
       "Zamjena starih instalacija i dotrajalih razvodnih ormarića",
@@ -187,6 +192,26 @@ export const services: Service[] = [
     imageCount: 4,
     accentBg: "#DBEAFE",
     accentFg: "#2563EB",
+  },
+  {
+    id: "solarne-elektrane",
+    title: "Solarne elektrane",
+    accusative: "solarne elektrane",
+    short:
+      "Solarne elektrane ključ u ruke: projekt, ugradnja, spajanje i puštanje u pogon. Imamo vlastite inženjere, pa cijeli posao ostaje u jednom timu.",
+    long: "Solarne elektrane radimo ključ u ruke, od projekta do puštanja u pogon. Naši inženjeri izrađuju projekt, a naši električari ugrađuju panele, inverter i razvodni ormar sa zaštitom te sve spajaju na vašu instalaciju. Ne trebate zasebno tražiti projektanta, montažera i električara.",
+    items: [
+      "Pregled krova i postojeće instalacije",
+      "Izrada projekta solarne elektrane",
+      "Ugradnja solarnih panela i nosača",
+      "Ugradnja i spajanje invertera",
+      "Razvodni ormar sa zaštitom za solarnu elektranu",
+      "Ispitivanje i puštanje u pogon",
+    ],
+    folder: "radovi",
+    imageCount: 0,
+    accentBg: "#FFEDD5",
+    accentFg: "#C2410C",
   },
   {
     id: "gletanje",
@@ -296,7 +321,11 @@ export const processSteps = [
 export const faq = [
   {
     q: "Koja područja pokrivate?",
-    a: "Radimo na dva područja: Zagreb s okolicom (Sesvete, Velika Gorica, Samobor, Zaprešić, Dugo Selo) te cijelu Slavoniju: Osijek, Slavonski Brod, Vinkovci, Vukovar, Đakovo, Županju, Našice i Požegu s okolnim mjestima. Ako niste sigurni pokrivamo li vašu lokaciju, nazovite i odmah ćemo reći.",
+    a: "Najčešće radimo u Zagrebu s okolicom (Sesvete, Velika Gorica, Samobor, Zaprešić, Dugo Selo) i u Slavoniji (Osijek, Slavonski Brod, Vinkovci, Vukovar, Đakovo, Županja, Našice, Požega). Po dogovoru dolazimo u cijelu Hrvatsku. Javite nam lokaciju i vrstu posla pa ćemo odmah reći možemo li doći.",
+  },
+  {
+    q: "Ugrađujete li solarne elektrane?",
+    a: "Da. Solarne elektrane radimo ključ u ruke, od projekta do puštanja u pogon. Projekt izrađuju naši inženjeri, a ugradnju i spajanje naši električari. Radimo u Zagrebu, Slavoniji i po dogovoru u cijeloj Hrvatskoj.",
   },
   {
     q: "Koliko brzo se javljate na upit?",

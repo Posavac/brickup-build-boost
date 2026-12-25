@@ -34,13 +34,16 @@ const BUSINESS_ID = `${siteUrl}/#business`;
 const WEBSITE_ID = `${siteUrl}/#website`;
 const WEBPAGE_ID = `${siteUrl}/#webpage`;
 
-const areaServed = serviceAreas.flatMap((area) =>
+const cityNodes = serviceAreas.flatMap((area) =>
   area.cities.map((city) => ({
     "@type": "City",
     name: city,
     address: { "@type": "PostalAddress", addressLocality: city, addressCountry: "HR" },
   })),
 );
+
+/** Glavni gradovi i cijela Hrvatska (vidi coverageSentence u site.ts). */
+const areaServed = [...cityNodes, { "@type": "Country", name: "Hrvatska" }];
 
 const openingHoursSpecification = business.openingHours.map((slot) => ({
   "@type": "OpeningHoursSpecification",
@@ -77,9 +80,7 @@ const businessNode = {
   name: business.name,
   description: seo.description,
   slogan: business.tagline,
-  // Dva majstora koji izvode radove (vidi teamSentence u site.ts).
   sameAs: Object.values(googleProfiles),
-  numberOfEmployees: { "@type": "QuantitativeValue", value: 2 },
   ...(hasCompany && {
     legalName: company.legalName,
     ...(company.oib && { taxID: company.oib }),
@@ -162,8 +163,7 @@ export const homePageJsonLd = {
       "@type": "HowTo",
       "@id": `${siteUrl}/#kako-radimo`,
       name: "Kako do ponude i izvedbe radova",
-      description:
-        "Četiri koraka od upita do gotovog posla kod tvrtke Verdia, za Zagreb i Slavoniju.",
+      description: "Četiri koraka od upita do gotovog posla kod tvrtke Verdia.",
       inLanguage: "hr-HR",
       step: processSteps.map((step, index) => ({
         "@type": "HowToStep",
@@ -223,7 +223,7 @@ export const blogPostJsonLd = (post: BlogPost) => {
   };
 };
 
-/** JSON-LD za stranicu usluge u Zagrebu: tvrtka, usluga, pitanja i putanja. */
+/** JSON-LD za stranicu usluge: tvrtka, usluga, pitanja i putanja. */
 export const landingPageJsonLd = (page: LandingPage) => {
   const url = absoluteUrl(`/${page.slug}`);
   const zagreb = serviceAreas[0].cities;
@@ -242,7 +242,10 @@ export const landingPageJsonLd = (page: LandingPage) => {
         ...(page.photos && {
           image: page.photos.map((photo) => absoluteUrl(photoSrc(photo, 900))),
         }),
-        areaServed: areaServed.filter((city) => zagreb.includes(city.name)),
+        areaServed:
+          page.area === "hrvatska"
+            ? areaServed
+            : cityNodes.filter((city) => zagreb.includes(city.name)),
       },
       {
         "@type": "WebPage",

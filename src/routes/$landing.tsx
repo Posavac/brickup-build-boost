@@ -16,7 +16,7 @@ import {
 import { landingPageJsonLd } from "@/lib/structured-data";
 import { track } from "@/lib/track";
 
-// Stranice usluga za Zagreb. Sadržaj je u src/lib/landing.ts; nepoznata adresa
+// Stranice usluga. Sadržaj je u src/lib/landing.ts; nepoznata adresa
 // i dalje vraća 404 jer loader baca notFound().
 
 export const Route = createFileRoute("/$landing")({
@@ -183,7 +183,7 @@ function LandingPageView() {
         </aside>
 
         <nav aria-label="Povezane stranice" className="mt-12 border-t border-border pt-8">
-          <h2 className="font-display text-lg font-bold tracking-tight">Ostale usluge u Zagrebu</h2>
+          <h2 className="font-display text-lg font-bold tracking-tight">Ostale usluge</h2>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {otherPages.map((other) => (
               <li key={other.slug}>

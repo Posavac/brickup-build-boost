@@ -18,6 +18,7 @@ import {
   Receipt,
   Sparkles,
   Layers,
+  Sun,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
@@ -26,6 +27,7 @@ import {
   allCities,
   business,
   company,
+  coverageSentence,
   faq,
   hasCompany,
   flooringPackage,
@@ -63,6 +65,8 @@ export const Route = createFileRoute("/")({
           "električar Zagreb",
           "električar Slavonija",
           "elektroinstalacije Zagreb",
+          "solarne elektrane",
+          "solarne elektrane ključ u ruke",
           "gletanje Zagreb",
           "soboslikarstvo Zagreb",
           "postavljanje laminata Zagreb",
@@ -96,6 +100,7 @@ export const Route = createFileRoute("/")({
 /** Ikone se drže odvojeno od podataka u site.ts da konfiguracija ostane čisti tekst. */
 const serviceIcons: Record<string, LucideIcon> = {
   elektroinstalacije: Zap,
+  "solarne-elektrane": Sun,
   gletanje: PaintBucket,
   soboslikarstvo: Brush,
   podovi: Layers,
@@ -106,17 +111,17 @@ const reasons = [
   {
     icon: Users,
     title: "Tim, ne pojedinac",
-    desc: "Dva majstora, jedan tim i jedan dogovor. Ne morate sami usklađivati nekoliko obrtnika.",
+    desc: "Električari, tehničari, inženjeri i kućni majstor u jednom dogovoru. Ne morate sami usklađivati nekoliko obrtnika.",
   },
   {
     icon: MapPin,
-    title: "Majstor u Zagrebu",
-    desc: "Pokrivamo cijeli Zagreb i okolicu, a drugi majstor radi iz Osijeka za Slavoniju. Odgovor i besplatna ponuda u 24 sata.",
+    title: "Zagreb, Slavonija i šire",
+    desc: `${coverageSentence} Odgovor i besplatna ponuda u 24 sata.`,
   },
   {
     icon: Building2,
     title: "Stan ili poslovni prostor",
-    desc: "Od jedne utičnice i sobe do kompletne adaptacije stana ili uređenja poslovnog prostora.",
+    desc: "Od jedne utičnice i sobe do kompletne adaptacije stana, solarne elektrane ili uređenja poslovnog prostora.",
   },
   {
     icon: ClipboardCheck,
@@ -237,21 +242,22 @@ function Index() {
           <div className="relative mx-auto max-w-6xl px-5 pt-20 pb-20 md:pt-28 md:pb-28">
             <div className="max-w-3xl">
               <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium tracking-wider text-white/70 uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Zagreb i okolica
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Zagreb, Slavonija i cijela
+                Hrvatska
               </p>
               {/* Jedan H1 na stranici, s glavnim pojmom i lokacijom, to je
                   najjači signal tražilici o čemu je stranica. */}
               <h1 className="mt-5 font-display text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl md:text-6xl">
-                Električarski radovi i završni obrti{" "}
-                <span className="text-brand">u Zagrebu i okolici</span>
+                Električarski radovi, solari i završni obrti{" "}
+                <span className="text-brand">diljem Hrvatske</span>
               </h1>
               <p className="mt-5 font-display text-xl font-bold tracking-tight text-white/90">
                 {business.tagline}
               </p>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-                Kompletne elektroinstalacije, adaptacije, rasvjeta i zamjena osigurača, gletanje,
-                soboslikarstvo i usluge kućnog majstora, sve od jednog tima. Besplatna ponuda,
-                odgovor na upit unutar 24 sata. Radimo i u Slavoniji.
+                Elektroinstalacije, solarne elektrane ključ u ruke, gletanje, soboslikarstvo, podovi
+                i usluge kućnog majstora, sve od jednog tima. {coverageSentence} Besplatna ponuda,
+                odgovor na upit unutar 24 sata.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -277,7 +283,7 @@ function Index() {
                 ponudom unutar 24 sata. Cijena je fiksna, bez skrivenih troškova.
               </p>
             </div>
-            <ul className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <ul className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {services.map((service) => {
                 const Icon = serviceIcons[service.id];
                 return (
@@ -311,7 +317,7 @@ function Index() {
               </h2>
             </div>
             <p className="max-w-md text-muted-foreground">
-              Pet područja, jedan tim, jedan dogovor. Imate jednu osobu za kontakt od ponude do
+              Šest područja, jedan tim, jedan dogovor. Imate jednu osobu za kontakt od ponude do
               predaje.
             </p>
           </div>
@@ -472,8 +478,7 @@ function Index() {
               Gdje sve dolazimo
             </h2>
             <p className="mt-4 max-w-2xl text-muted-foreground">
-              Pokrivamo dvije regije. Ako vaše mjesto nije na popisu, a u blizini je nekog od
-              navedenih gradova, svejedno nazovite jer najvjerojatnije dolazimo.
+              {coverageSentence} Ako vaše mjesto nije na popisu, nazovite i dogovorit ćemo se.
             </p>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               {serviceAreas.map((area) => (
@@ -509,9 +514,10 @@ function Index() {
                 Tim kojem možete vjerovati
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Verdia su dva majstora, električar i kućni majstor. Jedan je u Zagrebu, drugi u
-                Osijeku, pa pokrivamo Zagreb i Slavoniju. Radimo i za privatne osobe koje renoviraju
-                svoj dom, i za tvrtke koje trebaju pouzdanog izvođača za veće projekte.
+                Verdia je tim električara, tehničara elektrotehnike, inženjera i kućnog majstora.
+                Radimo iz Zagreba i Osijeka, a po dogovoru dolazimo u cijelu Hrvatsku. Radimo i za
+                privatne osobe koje renoviraju svoj dom, i za tvrtke koje trebaju pouzdanog izvođača
+                za veće projekte.
               </p>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
                 Naš pristup je jednostavan:{" "}
@@ -526,7 +532,7 @@ function Index() {
               {[
                 { k: "24 h", l: "odgovor na upit" },
                 { k: "2 god.", l: "jamstvo na radove" },
-                { k: "2", l: "regije pokrivamo" },
+                { k: "HR", l: "cijela Hrvatska, po dogovoru" },
                 { k: "Tim", l: "ne pojedinac" },
               ].map((stat) => (
                 <div key={stat.l} className="rounded-xl border border-border bg-card p-5">
@@ -833,7 +839,7 @@ function Index() {
             <div>
               <Logo className="text-lg" />
               <p className="mt-2 text-sm text-muted-foreground">
-                {business.tagline} Zagreb i Slavonija.
+                {business.tagline} Zagreb, Slavonija i cijela Hrvatska.
               </p>
             </div>
             <div className="space-y-1 text-sm text-muted-foreground sm:text-center">
@@ -880,7 +886,7 @@ function Index() {
             </p>
           )}
           <nav
-            aria-label="Usluge u Zagrebu"
+            aria-label="Stranice usluga"
             className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-6 text-sm"
           >
             {landingPages.map((page) => (
@@ -903,7 +909,7 @@ function Index() {
               .map((s) => s.accusative)
               .join(", ")}{" "}
             i {services[services.length - 1].accusative} na području gradova: {allCities.join(", ")}{" "}
-            i okolnih mjesta.
+            i okolnih mjesta, a po dogovoru u cijeloj Hrvatskoj.
           </p>
         </div>
       </footer>
