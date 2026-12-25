@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { publishedPosts } from "@/lib/blog";
-import { landingPages } from "@/lib/landing";
+import { landingPages, photoSrc } from "@/lib/landing";
 import { absoluteUrl, seo, siteUrl } from "@/lib/site";
 
 // ---------------------------------------------------------------------------
@@ -44,7 +44,14 @@ ${landingPages
     <loc>${absoluteUrl(`/${page.slug}`)}</loc>
     <lastmod>${page.updated}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.9</priority>${(page.photos ?? [])
+      .map(
+        (photo) => `
+    <image:image>
+      <image:loc>${absoluteUrl(photoSrc(photo, 900))}</image:loc>
+    </image:image>`,
+      )
+      .join("")}
   </url>`,
   )
   .join("\n")}

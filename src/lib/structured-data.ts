@@ -15,7 +15,7 @@
  */
 
 import type { BlogPost } from "./blog";
-import type { LandingPage } from "./landing";
+import { photoSrc, type LandingPage } from "./landing";
 import {
   absoluteUrl,
   business,
@@ -239,6 +239,9 @@ export const landingPageJsonLd = (page: LandingPage) => {
         description: page.lead,
         url,
         provider: { "@id": BUSINESS_ID },
+        ...(page.photos && {
+          image: page.photos.map((photo) => absoluteUrl(photoSrc(photo, 900))),
+        }),
         areaServed: areaServed.filter((city) => zagreb.includes(city.name)),
       },
       {

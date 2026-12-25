@@ -25,6 +25,13 @@ export type LandingSection = {
   items?: string[];
 };
 
+export type LandingPhoto = {
+  /** Datoteka u public/images/radovi/, bez "-480.webp" / "-900.webp" (omjer 3:4). */
+  file: string;
+  alt: string;
+  caption: string;
+};
+
 export type LandingPage = {
   slug: string;
   /** Kratki naziv za poveznice, npr. "Električar Zagreb". */
@@ -43,6 +50,11 @@ export type LandingPage = {
   faq: Array<{ q: string; a: string }>;
   /** Slugovi povezanih članaka iz blog.ts. */
   posts: string[];
+  /**
+   * Fotografije stvarnih Verdijinih radova. Bez lica, adresa i serijskih
+   * brojeva; mjesto pišemo samo ako znamo gdje je posao izveden.
+   */
+  photos?: LandingPhoto[];
   /** Tko izvodi radove, ako se razlikuje od `teamSentence` u site.ts. */
   team?: string;
   /** YYYY-MM-DD, promijeni kad bitno izmijeniš tekst. */
@@ -50,6 +62,10 @@ export type LandingPage = {
 };
 
 const packagePrice = `${flooringPackage.priceFrom} stambene površine, ${flooringPackage.priceNote}`;
+
+/** Putanja fotografije radova u jednoj od dvije spremljene širine. */
+export const photoSrc = (photo: LandingPhoto, width: 480 | 900) =>
+  `/images/radovi/${photo.file}-${width}.webp`;
 
 export const landingPages: LandingPage[] = [
   {
@@ -101,6 +117,38 @@ export const landingPages: LandingPage[] = [
       },
     ],
     posts: ["kada-obnoviti-elektroinstalaciju-u-stanu"],
+    photos: [
+      {
+        file: "razvodni-ormaric-prije",
+        alt: "Prazan ugradni razvodni ormarić u zidu s nespojenim kablovima",
+        caption: "Prije: prazan ormarić i nespojeni kablovi",
+      },
+      {
+        file: "razvodni-ormaric-poslije",
+        alt: "Isti razvodni ormarić s ugrađenim osiguračima i zaštitnim sklopkama",
+        caption: "Poslije: osigurači ugrađeni i spojeni",
+      },
+      {
+        file: "osiguraci-prije",
+        alt: "Otvoren ormarić s osiguračima i odspojenim vodičima koji vise",
+        caption: "Prije: odspojeni vodiči",
+      },
+      {
+        file: "osiguraci-poslije",
+        alt: "Isti ormarić s tri reda osigurača i spojenim vodičima",
+        caption: "Poslije: vodiči spojeni i posloženi",
+      },
+      {
+        file: "vanjski-razvodni-ormar",
+        alt: "Otvoren samostojeći razvodni ormar s prekidačima i sabirnicama uz vanjski zid",
+        caption: "Vanjski razvodni ormar",
+      },
+      {
+        file: "upravljacki-ormar",
+        alt: "Upravljački ormar s osiguračima, relejima i označenim stezaljkama",
+        caption: "Upravljački ormar s označenim vodičima",
+      },
+    ],
     team: "Električarske radove u Zagrebu izvodi naš tim električara i tehničara elektrotehnike.",
     updated: "2026-12-25",
   },
